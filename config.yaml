@@ -1,0 +1,139 @@
+# Human Motion Capture System Configuration
+
+# Camera Settings
+camera:
+  resolution:
+    width: 1280
+    height: 720
+  fps: 30
+  device_id: 0  # 0 for default webcam
+
+# Video Processing
+video:
+  output_fps: 30
+  codec: "mp4v"
+
+# Pose Detection
+pose_detection:
+  model_complexity: 1  # 0=Lite, 1=Full, 2=Heavy
+  min_detection_confidence: 0.5
+  min_tracking_confidence: 0.5
+  smooth_landmarks: true
+  enable_segmentation: false
+  static_image_mode: false
+
+# Motion Analysis
+motion_analysis:
+  # Smoothing filter
+  smoothing:
+    enabled: true
+    type: "one_euro"  # one_euro, moving_average, kalman
+    window_size: 5
+    min_cutoff: 1.0
+    beta: 0.007
+  
+  # Joint angle calculation
+  angles:
+    use_3d: true  # Use 3D coordinates if available
+    output_format: "degrees"  # degrees or radians
+  
+  # Motion constraints
+  constraints:
+    max_joint_velocity: 500  # degrees per second
+    max_joint_acceleration: 1000  # degrees per second^2
+
+# Communication
+communication:
+  mode: "socket"  # socket, osc, file, none
+  
+  # Socket settings
+  socket:
+    host: "localhost"
+    port: 9999
+    protocol: "tcp"  # tcp or udp
+    buffer_size: 4096
+  
+  # OSC settings
+  osc:
+    host: "localhost"
+    port: 8000
+  
+  # File output settings
+  file:
+    output_dir: "output"
+    format: "json"  # json or csv
+    save_frequency: 1  # Save every N frames
+
+# Bone Mapping (Human joints -> 3D model bones)
+bone_mapping:
+  # MediaPipe landmark index -> Blender bone name
+  # Spine and torso
+  pelvis: [23, 24]  # Left hip, Right hip (midpoint)
+  spine: [11, 12]   # Left shoulder, Right shoulder (midpoint)
+  chest: [11, 12]
+  neck: [0]         # Nose (approximation)
+  head: [0]
+  
+  # Left arm
+  left_shoulder: [11]
+  left_upper_arm: [11, 13]
+  left_forearm: [13, 15]
+  left_hand: [15]
+  
+  # Right arm
+  right_shoulder: [12]
+  right_upper_arm: [12, 14]
+  right_forearm: [14, 16]
+  right_hand: [16]
+  
+  # Left leg
+  left_upper_leg: [23, 25]
+  left_lower_leg: [25, 27]
+  left_foot: [27]
+  
+  # Right leg
+  right_upper_leg: [24, 26]
+  right_lower_leg: [26, 28]
+  right_foot: [28]
+
+# Visualization
+visualization:
+  enabled: true
+  show_landmarks: true
+  show_connections: true
+  show_angles: false
+  show_fps: true
+  mirror_display: false  # Mirror the display (useful for webcam)
+  
+  # Colors (BGR format)
+  colors:
+    landmarks: [0, 255, 0]
+    connections: [255, 255, 255]
+    angles: [0, 0, 255]
+
+# Performance
+performance:
+  target_fps: 30
+  max_latency_ms: 100
+  skip_frames: 0  # Skip every N frames for performance
+  use_gpu: false  # Use GPU if available
+
+# Advanced Features
+features:
+  hands: false  # Enable hand tracking
+  face: false   # Enable face tracking
+  world_landmarks: true  # Use world coordinates (3D)
+
+# Debug
+debug:
+  enabled: false
+  log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  log_file: "motion_capture.log"
+  save_debug_frames: false
+  debug_output_dir: "debug_output"
+
+# Export Settings
+export:
+  formats: ["json"]  # json, csv, bvh, fbx
+  coordinate_system: "blender"  # blender, unity, unreal
+  scale_factor: 1.0

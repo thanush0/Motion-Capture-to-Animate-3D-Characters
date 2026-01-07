@@ -1,0 +1,32 @@
+# Core Dependencies
+# Note: MediaPipe officially supports Python 3.8-3.11
+# For Python 3.12+, use: pip install --pre mediapipe
+opencv-python>=4.8.0
+mediapipe>=0.10.0,<0.11.0
+numpy>=1.24.0,<2.0.0
+scipy>=1.10.0
+
+# Communication
+python-osc>=1.8.0
+
+# Configuration
+pyyaml>=6.0
+
+# Utilities
+tqdm>=4.65.0
+colorama>=0.4.6
+
+# Optional: Visualization
+matplotlib>=3.7.0
+pillow>=10.0.0
+
+# Optional: Advanced features
+scikit-learn>=1.3.0
+
+# Development
+pytest>=7.4.0
+black>=23.0.0
+flake8>=6.0.0
+
+# Note: Blender Python API (bpy) is included with Blender installation
+# For standalone use, install from: https://pypi.org/project/bpy/
